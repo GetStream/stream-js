@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [8.15.2](https://github.com/GetStream/stream-js/compare/v8.15.1...v8.15.2) (2026-12-02)
+
 ### [8.15.1](https://github.com/GetStream/stream-js/compare/v8.15.0...v8.15.1) (2026-11-10)
 
 
