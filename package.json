@@ -4,7 +4,7 @@
     "company": "Stream.io Inc"
   },
   "name": "getstream",
-  "description": "The official low-level GetStream.io client for Node.js and the browser.",
+  "description": "Feeds v2 (legacy) client for Node.js and the browser. For Feeds v3, use @stream-io/node-sdk (server) or @stream-io/feeds-client (browser).",
   "main": "./lib/index.js",
   "module": "./lib/index.js",
   "types": "./lib/index.d.ts",
