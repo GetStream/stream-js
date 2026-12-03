@@ -96,7 +96,7 @@ export type NewActivity<StreamFeedGenerics extends DefaultGenerics = DefaultGene
 export type UpdateActivity<StreamFeedGenerics extends DefaultGenerics = DefaultGenerics> =
   StreamFeedGenerics['activityType'] &
     BaseActivity & {
-      actor: string;
+      actor: string | StreamUser;
       foreign_id: string;
       object: string | unknown;
       time: string;
