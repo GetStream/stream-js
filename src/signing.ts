@@ -60,8 +60,13 @@ export function JWTUserSessionToken(
   extraData: Record<string, unknown> = {},
   jwtOptions: SignOptions = {},
 ) {
-  if (typeof userId !== 'string') {
-    throw new TypeError('userId should be a string');
+  // A token whose user_id is empty is not a user token.
+  if (typeof userId !== 'string' || userId === '') {
+    throw new TypeError('userId should be a non-empty string');
+  }
+  // The API reads claim names ignoring case, so "User_ID" is a second user id.
+  if (Object.keys(extraData ?? {}).some((name) => name.toLowerCase() === 'user_id')) {
+    throw new TypeError('extraData must not set user_id');
   }
 
   const payload = { user_id: userId, ...extraData };
