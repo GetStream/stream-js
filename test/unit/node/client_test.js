@@ -530,6 +530,20 @@ describe('[UNIT] Stream Client (Node)', function () {
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNDIiLCJhIjoiYiJ9.tnHcqgTi__BExVZ3Tl0awZQe_p3A7wJ3y_uNlsxg4DM',
       );
     });
+    it('refuses a missing or empty userId', function () {
+      const client = connect('12345', 'abcdefghijklmnop');
+      [undefined, null, ''].forEach((userId) => {
+        expect(() => client.createUserToken(userId)).to.throwException(/non-empty string/);
+      });
+    });
+
+    it('refuses a second user_id in the extra data', function () {
+      const client = connect('12345', 'abcdefghijklmnop');
+      ['user_id', 'User_ID'].forEach((name) => {
+        expect(() => client.createUserToken('42', { [name]: '43' })).to.throwException(/must not set user_id/);
+      });
+    });
+
     it('with expireTokens', function () {
       const client = connect('12345', 'abcdefghijklmnop', 1234, {
         expireTokens: true,
