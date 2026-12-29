@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [8.15.3](https://github.com/GetStream/stream-js/compare/v8.15.2...v8.15.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a user token ([#679](https://github.com/GetStream/stream-js/issues/679)) ([a86add4](https://github.com/GetStream/stream-js/commit/a86add44a1ae66f9be8a15e81ef980dea15a8a13))
+
 ### [8.15.2](https://github.com/GetStream/stream-js/compare/v8.15.1...v8.15.2) (2026-12-02)
 
 ### [8.15.1](https://github.com/GetStream/stream-js/compare/v8.15.0...v8.15.1) (2026-11-10)
